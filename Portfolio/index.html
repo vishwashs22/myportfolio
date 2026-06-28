@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishwas H S | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styling & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #eff4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-shadow: none;
+            text-decoration: none;
+            color: inherit;
+        }
+        li {
+            list-style: none;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 10%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #007bff;
+            letter-spacing: 1px;
+        }
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: black;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            color: #222;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #059fed;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            padding-top: 2rem;
+        }
+        .hero-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+        .hero-text h2 {
+            color: #007bff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #111;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .social-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+        .social-btn:hover {
+            background: #0552ec;
+            color: #fff;
+            border-color: #0552ec;
+        }
+        .social-btn.primary {
+            background: #059fed;
+            color: #fff;
+            border-color: #059fed;
+        }
+        .social-btn.primary:hover {
+            background: #0379ef;
+            color:#fff ;
+            border-color: #0379ef;
+        }
+        .hero-avatar {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 8px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .hero-avatar i {
+            font-size: 8rem;
+            color: #adb5bd;
+        }
+
+        /* Technical Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .skill-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #f1f3f5;
+        }
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #007bff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .skill-list li {
+            margin-bottom: 0.5rem;
+            color: #555;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .skill-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* Background Section (Education & Exp) */
+        .bg-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .bg-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .timeline-item {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #007bff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .timeline-item h4 {
+            font-size: 1.1rem;
+            color: #111;
+        }
+        .timeline-meta {
+            font-size: 0.9rem;
+            color: #007bff;
+            margin: 0.2rem 0 0.8rem 0;
+            font-weight: 500;
+        }
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-img-placeholder {
+            height: 180px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 3rem;
+        }
+        .project-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-tag {
+            align-self: flex-start;
+            background: #e7f5ff;
+            color: #007bff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .project-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #111;
+        }
+        .project-content p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+        .tech-stack {
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px solid #f1f3f5;
+            padding-top: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .contact-card {
+            background: #fff;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        .contact-card i {
+            font-size: 2rem;
+            color: #007bff;
+            margin-bottom: 0.8rem;
+        }
+        .contact-card p:first-of-type {
+            font-weight: 600;
+            color: #222;
+        }
+        .contact-card p:last-of-type {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            #home { flex-direction: column-reverse; text-align: center; gap: 2rem; }
+            .hero-text { padding-right: 0; }
+            .hero-avatar { width: 240px; height: 240px; }
+            .bg-split { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VISHWAS H S</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#background">Background</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="home">
+            <div class="hero-text">
+                <h2>Software & Python Developer </h2>
+                <h1>Hi, I'm Vishwas H S </h1>
+                <h3>Currently Working as a Software Engineer at Algorithm@365 Company </h3>
+                <p>Motivated Computer Science graduate with hands-on experience building production-ready applications, AI-powered systems, and real-time monitoring dashboards.</p>
+                
+                <div class="social-buttons">
+                    <a href="mailto:hsvishwas555@gmail.com" class="social-btn primary"><i class="fa-solid fa-envelope"></i> Email Me </a>
+                    <a href="https://linkedin.com/in/vishwas-h-s-583344209" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn </a>
+                    <a href="#projects" class="social-btn"><i class="fa-solid fa-code"></i> View Projects</a>
+                    <a href="C:\Users\Vishwas H S\OneDrive\Desktop\Portfolio\Vishwas_HS_Resume.pdf" target="_blank" class="social-btn"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+                    <a href="https://github.com/vishwashs22/vishwashs22" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://www.instagram.com/vishwas_22_/"target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <img src="C:\Users\Vishwas H S\OneDrive\Desktop\Portfolio\my photo.jpeg" alt="Vishwas H S" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p>I am a Computer Science & Engineering graduate with a strong foundation in Python, Java, and Machine Learning. My practical expertise includes a Software Development Internship at Sky Point, where I worked with senior developers following strict SDLC standards and Agile workflows. Demonstrating full-stack and ML capabilities beyond my coursework, I engineered an advanced AI-Based Resume Screening System and a real-time analytics dashboard for a Telegram monitoring bot. This latter project earned state-level recognition, proving its innovation by securing official funding from the Karnataka State Council for Science and Technology (KSCST). I am now looking to leverage my technical skills and experience in a full-time entry-level Software Developer or Python Developer role.</p>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-code"></i> Languages</h3>
+                    <ul class="skill-list">
+                        <li>Python </li>
+                        <li>Java </li>
+                        <li>C </li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-layer-group"></i> Web Tech & Frameworks</h3>
+                    <ul class="skill-list">
+                        <li>FastAPI & REST APIs </li>
+                        <li>HTML5, CSS3 & JavaScript </li>
+                        <li>Prisma ORM </li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-database"></i> Databases & Data</h3>
+                    <ul class="skill-list">
+                        <li>PostgreSQL (Neon DB) </li>
+                        <li>MySQL </li>
+                        <li>NLP & Machine Learning </li>
+                        <li>Sentiment Analysis </li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-gears"></i> Tools & Core Concepts</h3>
+                    <ul class="skill-list">
+                        <li>Git & VS Code </li>
+                        <li>Agile & Unit Testing </li>
+                        <li>OOPs & Data Structures </li>
+                        <li>DBMS & SDLC </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="background">
+            <h2 class="section-title">Background</h2>
+            <div class="bg-split">
+                <div class="bg-column">
+                    <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
+                    <div class="timeline-item">
+                        <h4>Software Development Intern</h4>
+                        <div class="timeline-meta">SkyPoint | Feb 2025 - May 2025 </div>
+                        <p>Designed, developed, and tested software applications following structured SDLC paradigms. Collaborated closely with senior engineers in debugging operations, backend feature implementations, and proactive code reviews to enhance performance. Authored extensive documentation facilitating rapid onboarding frameworks.</p>
+                    </div>
+                </div>
+                <div class="bg-column">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                    <div class="timeline-item">
+                        <h4>Bachelor of Engineering (CSE)</h4>
+                        <div class="timeline-meta">AMC Engineering College, Bangalore | 2022 - 2025 </div>
+                        <p><strong>CGPA:</strong> 8.1 / 10</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Diploma (Computer Science & Engineering)</h4>
+                        <div class="timeline-meta">D S Dinakar National Polytechnic, JNNCE Engineering College Compas, Shivamogga | 2019 - 2022 </div>
+                        <p><strong>Aggregate:</strong> 78% </p>
+                    </div>
+                </div> 
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Notable Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-img-placeholder"><i class="fa-brands fa-telegram"></i></div>
+                    <div class="project-content">
+                        <div class="project-tag">Cyber Security / Web Development </div>
+                        <h3>Drug Trafficking Detection Bot</h3>
+                        <p>Engineered an intelligent, real-time Python Telegram bot monitoring system. Implemented keyword flags and NLP-driven sentiment extraction to scan encrypted channel threats. </p>
+                        <div class="tech-stack">
+                            <strong>Tech:</strong> Python, FastAPI, NLP, Neon DB, Prisma ORM
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-placeholder"><i class="fa-solid fa-file-invoice"></i></div>
+                    <div class="project-content">
+                        <div class="project-tag">AI / Machine Learning </div>
+                        <h3>AI Resume Screening System</h3>
+                        <p>Developed an automated recruitment processor parsing resume context natively against target mandates via NLP algorithm matching. </p>
+                        <p>Generated interactive metric indicators calculating ranking and match weights to reduce baseline candidate filtering overhead safely. </p>
+                        <div class="tech-stack">
+                            <strong>Tech:</strong> Python, Machine Learning, Data Processing
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <section id="hobbies">
+            <h2 class="section-title">Hobbies & Interests</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-cooking"></i> Cooking</h3>
+                    <p>Passionate about experimenting with new recipes and cuisines, often cooking for friends and family.</p>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-book"></i> Reading</h3>
+                    <p>Enjoys reading science fiction novels and technical books to stay updated with the latest trends in technology.Reading English and Kannada books.</p>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-travel"></i> Traveling</h3>
+                    <p>Enjoys exploring new places and cultures, creating memories and broadening perspectives through travel.</p>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-hiking"></i> Hiking</h3>
+                    <p>Enjoys exploring nature trails and mountain peaks, finding peace and inspiration in the great outdoors.</p>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-play"></i> Playing Games </h3>
+                    <p>Enjoys playing various sports and games, staying active and fostering teamwork and competition.sports like cricket(bowling), and badminton.</p>
+                </div>
+                <div class="skill-card">
+                    <h3><i class="fa-solid fa-music"></i> Music</h3>
+                    <p>Enjoys listening to a wide range of music genres, finding relaxation and inspiration in melodies and rhythms.</p>
+                </div>
+
+
+            </div>
+        </section>
+
+
+        <section id="contact">
+            <h2 class="section-title">Contact Info</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 1.5rem; color:#555;">Let's connect and work together!</p>
+            <div class="contact-cards">
+                <a href="mailto:hsvishwas555@gmail.com" class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>Email Me</p>
+                    <p>hsvishwas555@gmail.com </p>
+                </a>
+                <a href="https://linkedin.com/in/vishwas-h-s-583344209" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <p>LinkedIn</p>
+                    <p> linkedin.com/in/vishwas-h-s-583344209 </p>
+                </a>
+                <a href="https://www.instagram.com/vishwas_22_/" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-instagram"></i>
+                    <p>Instagram</p>
+                    
+                </a>
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>Location</p>
+                    <p>Bengaluru, India </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
